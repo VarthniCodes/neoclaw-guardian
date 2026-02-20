@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "NeoClaw",
+  "version": "1.0.0",
+  "description": "NeoClaw Browser Extension",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://api.openai.com/*"],
+  "background": {
+    "service_worker": "src/platforms/extension/background/index.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*"],
+      "js": ["src/platforms/extension/content/index.ts"]
+    }
+  ],
+  "icons": {
+    "16": "icons/neo-claw.png",
+    "48": "icons/neo-claw.png",
+    "128": "icons/neo-claw.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/neo-claw.png",
+      "48": "icons/neo-claw.png",
+      "128": "icons/neo-claw.png"
+    }
+  }
+}
